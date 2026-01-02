@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Bunga | Public Speaker</title>
+    
+    <!-- Font Estetik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Ikon FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #d4a5a5; 
+            --primary-dark: #b5848a;
+            --bg-color: #fffbfb;
+            --card-bg: #ffffff;
+            --text-main: #5d5d5d;
+            --text-light: #8c8c8c;
+            --white: #ffffff;
+            --shadow-soft: 0 20px 40px rgba(212, 165, 165, 0.15);
+            --shadow-hover: 0 25px 50px rgba(212, 165, 165, 0.25);
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --radius-round: 50px;
+            --radius-card: 24px;
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 251, 251, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 165, 165, 0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+        }
+        .logo::after {
+            content: '.';
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            line-height: 0;
+            position: relative;
+            top: -5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+        }
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-main);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--primary-color);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+        .nav-links a:hover { color: var(--primary-dark); }
+        .nav-links a:hover::after { width: 80%; }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 90px;
+            background: radial-gradient(circle at 10% 20%, rgba(212, 165, 165, 0.08) 0%, transparent 40%);
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 80px;
+            width: 100%;
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 20px;
+            /* PENTING: Menambahkan z-index supaya tombol bisa diklik */
+            position: relative;
+            z-index: 10; 
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #4a4a4a;
+        }
+        .hero-title span { color: var(--primary-color); font-style: italic; font-weight: 400; }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 45px;
+            max-width: 480px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 45px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: var(--radius-round);
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 25px rgba(212, 165, 165, 0.4);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 20; /* Pastikan tombol paling atas di dalam teks */
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 165, 165, 0.5);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 1; /* Gambar di bawah teks */
+        }
+
+        /* --- FRAME & DECORATION --- */
+        .image-frame {
+            background: var(--white);
+            padding: 15px;
+            box-shadow: var(--shadow-soft);
+            max-width: 400px;
+            border-radius: 20px 20px 20px 20px;
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            display: block;
+            filter: brightness(1.02) contrast(0.95);
+        }
+
+        /* Pita (Tape) di Atas */
+        .tape-deco {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 120px;
+            height: 35px;
+            background-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            z-index: 3;
+            border-left: 1px dashed rgba(0,0,0,0.05);
+            border-right: 1px dashed rgba(0,0,0,0.05);
+        }
+
+        /* Blob Gelap di Belakang */
+        .blob-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(212,165,165,0.25) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        /* Dekorasi "Ngacak" di Pojok Kanan Bawah */
+        .messy-decor {
+            position: absolute;
+            bottom: -30px;
+            right: -40px;
+            z-index: 1;
+            pointer-events: none; /* Supaya dekorasi tidak memblokir klik elemen lain */
+        }
+
+        /* Lingkaran garis putus-putus */
+        .doodle-circle {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed var(--primary-color);
+            border-radius: 50% 40% 60% 30%;
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.6;
+            animation: spin 20s linear infinite;
+        }
+
+        /* Stiker/Pita tambahan */
+        .sticker-corner {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            width: 80px;
+            height: 80px;
+            background-color: #fff0f5; /* Pink sangat muda */
+            border-radius: 15px;
+            transform: rotate(15deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+            z-index: 0;
+        }
+        
+        .sticker-corner i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Titik-titik dekoratif */
+        .dots-deco {
+            position: absolute;
+            bottom: 50px;
+            right: -60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-dark);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- ABOUT --- */
+        .about { padding: 120px 0; background: var(--white); }
+        .section-header { text-align: center; margin-bottom: 90px; }
+        .section-title { font-size: 3rem; margin-bottom: 10px; color: var(--text-main); }
+        .section-desc { color: var(--text-light); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; }
+        
+        .cards-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--bg-color);
+            padding: 50px 35px;
+            border-radius: var(--radius-card);
+            text-align: left;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            box-shadow: var(--shadow-soft);
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 165, 165, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            transition: var(--transition-smooth);
+        }
+        .feature-card:hover .feature-icon {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.1) rotate(5deg);
+        }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 15px; font-family: 'Playfair Display', serif; }
+        .feature-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+
+        /* --- CONTACT --- */
+        .contact { padding: 120px 0; background: linear-gradient(180deg, var(--white) 0%, #fff5f7 100%); text-align: center; }
+        .contact-box {
+            background: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-color);
+            padding: 18px 35px;
+            border-radius: var(--radius-round);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.05);
+            color: var(--text-main);
+            font-weight: 500;
+            min-width: 180px;
+            justify-content: center;
+            position: relative;
+            z-index: 5; /* Tambahkan z-index disini juga */
+        }
+        .contact-btn i { font-size: 1.3rem; color: var(--primary-dark); transition: var(--transition-smooth); }
+        .contact-btn:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+        .contact-btn:hover i { color: var(--primary-color); transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            background: var(--white);
+            border-top: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero-title { font-size: 3.2rem; }
+            .hero-container { gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            .hero-container { flex-direction: column-reverse; text-align: center; padding-top: 20px; }
+            .hero-text { padding-right: 0; }
+            .hero-desc { margin: 0 auto 30px auto; }
+            .nav-links { display: none; }
+            .nav-content { justify-content: center; }
+            .image-frame { max-width: 100%; margin-bottom: 40px; }
+            .section-title { font-size: 2.2rem; }
+            .contact-box { padding: 40px 20px; }
+            .messy-decor { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">Bunga</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About Me</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container hero-container">
+            <div class="hero-text reveal">
+                <span class="hero-subtitle">Hello, World</span>
+                <h1 class="hero-title">I'm <span>Bunga</span><br>Public Speaker</h1>
+                <p class="hero-desc">
+                    Seseorang yang punya cara pandang unik. Suka mengerti perasaan orang, punya ide cemerlang yang tak terduga, dan berani bicara di depan umum untuk menginspirasi.
+                </p>
+                <a href="#contact" class="btn-primary">Let's Connect</a>
+            </div>
+            
+            <div class="hero-image reveal">
+                <div class="blob-bg"></div>
+
+                <div class="image-frame">
+                    <div class="tape-deco"></div>
+                    <img src="https://z-cdn-media.chatglm.cn/files/0a77184c-3c23-41a9-8594-bad998f47a34.jpg?auth_key=1867328245-29cab06f531b41789e6671c8cc026355-0-36be3cb1d3e43b8e606114e866f5c16c" alt="Bunga Portrait">
+                </div>
+
+                <div class="messy-decor">
+                    <div class="doodle-circle"></div>
+                    <div class="sticker-corner">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="dots-deco">
+                        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-desc">Sedikit cerita tentang apa yang aku lakukan</p>
+            </div>
+
+            <div class="cards-wrapper">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3>Public Speaking</h3>
+                    <p>Panggung adalah rumah kedua saya. Saya percaya setiap kata yang terucap memiliki kekuatan untuk mengubah perspektif.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3>Understanding People</h3>
+                    <p>Empati adalah bahasa yang saya kuasai. Saya peka terhadap emosi di sekitar saya, membuat percakapan terasa hangat.</p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <h3>Creative Thinker</h3>
+                    <p>Otak saya penuh warna. Ide-ide segar sering muncul tiba-tiba, membawa sudut pandang baru yang unik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container reveal">
+            <div class="contact-box">
+                <div class="section-header" style="margin-bottom: 30px;">
+                    <h2 class="section-title" style="font-size: 2.5rem;">Stay Connected</h2>
+                    <p style="color: var(--text-light);">Aku senang berkenalan dengan orang baru. Yuk berteman!</p>
+                </div>
+
+                <div class="contact-actions">
+                    <a href="https://www.instagram.com/bungbung289" target="_blank" class="contact-btn">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+
+                    <a href="mailto:savnabung@gmail.com" class="contact-btn">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>Email Me</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Bunga. Made with <span style="color: var(--primary-color);">♥</span> and passion.</p>
+        </div>
+    </footer>
+
+    <!-- Script untuk animasi scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 150;
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
